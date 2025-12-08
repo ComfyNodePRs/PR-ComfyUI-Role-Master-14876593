@@ -37,7 +37,7 @@ class RoleSaver:
                 "role_name": ("STRING", {"multiline": False, "default": "", "placeholder": "Role Name"}),
                 "role_content": ("STRING", {"multiline": True, "default": "", "placeholder": "Paste role prompt here..."}),
                 "overwrite_existing": ("BOOLEAN", {"default": False, "label_on": "Overwrite", "label_off": "Protect"}),
-                "save_trigger": ("BOOLEAN", {"default": False, "label_on": "Save", "label_off": "Wait"}),
+                "save_trigger": ("BOOLEAN", {"default": True, "label_on": "Save", "label_off": "Wait"}),
             },
         }
 
@@ -51,6 +51,7 @@ class RoleSaver:
         if not save_trigger:
             return ("Waiting for save trigger...",)
 
+        role_name = role_name.strip()
         if not role_name or not role_content:
             return ("Error: Name or Content is empty.",)
 
