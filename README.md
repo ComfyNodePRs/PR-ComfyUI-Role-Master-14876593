@@ -13,9 +13,9 @@ A set of custom nodes for ComfyUI that allows you to manage, save, and load syst
 ## Installation
 
 1.  Navigate to your ComfyUI `custom_nodes` directory.
-2.  Clone this repository or download the files into a new folder named `role_master` (or any name you prefer).
+2.  Clone this repository.
     ```bash
-    git clone https://github.com/laolaoruqin/ComfyUI-Role-Master.git custom_nodes/role_master
+    git clone https://github.com/laolaoruqin/ComfyUI-Role-Master.git
     ```
 3.  Restart ComfyUI.
 
@@ -47,4 +47,3 @@ A set of custom nodes for ComfyUI that allows you to manage, save, and load syst
 ## License
 
 MIT
-
