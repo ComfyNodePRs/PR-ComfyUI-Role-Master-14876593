@@ -74,7 +74,7 @@ class RoleLoader:
     @classmethod
     def INPUT_TYPES(s):
         roles = load_roles()
-        role_list = list(roles.keys()) if roles else ["None"]
+        role_list = sorted(list(roles.keys())) if roles else ["None"]
         
         return {
             "required": {
@@ -100,6 +100,39 @@ class RoleLoader:
         
         return (final_prompt, role_content, user_input)
 
+class RoleLoaderTime:
+    def __init__(self):
+        pass
+
+    @classmethod
+    def INPUT_TYPES(s):
+        roles = load_roles()
+        # Keep insertion order (Time)
+        role_list = list(roles.keys()) if roles else ["None"]
+        
+        return {
+            "required": {
+                "role": (role_list,),
+                "user_input": ("STRING", {"multiline": True, "default": "", "placeholder": "Input text here..."}),
+            },
+        }
+
+    RETURN_TYPES = ("STRING", "STRING", "STRING")
+    RETURN_NAMES = ("final_prompt", "role_content", "user_input")
+    FUNCTION = "process"
+    CATEGORY = "Role Master"
+
+    def process(self, role, user_input):
+        roles = load_roles()
+        role_content = roles.get(role, "")
+        
+        if user_input.strip():
+            final_prompt = f"{role_content}\n\n{user_input}"
+        else:
+            final_prompt = role_content
+        
+        return (final_prompt, role_content, user_input)
+
 class RoleDeleter:
     def __init__(self):
         pass
@@ -107,7 +140,7 @@ class RoleDeleter:
     @classmethod
     def INPUT_TYPES(s):
         roles = load_roles()
-        role_list = list(roles.keys()) if roles else ["None"]
+        role_list = sorted(list(roles.keys())) if roles else ["None"]
         
         return {
             "required": {
@@ -143,12 +176,14 @@ class RoleDeleter:
 NODE_CLASS_MAPPINGS = {
     "RoleSaver": RoleSaver,
     "RoleLoader": RoleLoader,
+    "RoleLoaderTime": RoleLoaderTime,
     "RoleDeleter": RoleDeleter
 }
 
 # Node display name mappings
 NODE_DISPLAY_NAME_MAPPINGS = {
     "RoleSaver": "Role Saver",
-    "RoleLoader": "Role Loader",
+    "RoleLoader": "Role Loader (A-Z)",
+    "RoleLoaderTime": "Role Loader (Time)",
     "RoleDeleter": "Role Deleter"
 }
